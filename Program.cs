@@ -1,9 +1,9 @@
-﻿using static Calculadora.Metodo;
+﻿using static Calculadora.Metodos;
 
 const int A = 1;
 const int B = 2;
 const string T = "+";
 
-var R = Somar(A, T, B);
+var R = Adicao(A, B);
 
 Console.Write($"\n\n Resultado >>> {A}{T}{B}={R}\n\n");

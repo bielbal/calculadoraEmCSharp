@@ -1,28 +1,43 @@
 namespace Calculadora;
 
-public static class Metodo
+public static class Metodos
 {
-    public static int Somar(int numero1, string tipo, int numero2)
+    public static int Adicao(int n1, int n2)
     {
-        switch (tipo)
-        {
-            case "+":
-            return numero1 + numero2;
-            case "-":
-            return numero1 - numero2;
-            case "/":
-            if (numero1 < 1)
-                {
-                    return 0;
-                    throw new DivideByZeroException("Não é possível dividir por zero.");      
-                }
-            return numero1 / numero2;
-            case "*":
-            return numero1 * numero2;
-            case "%":
-            return numero1 % numero2;
-            default:
-            throw new ArgumentException("Tipo incorreto de soma.");
-        }
+        return n1 + n2;
     }
+    
+    public static int Subtrair(int n1, int n2)
+    {
+        return n1 - n2;
+    }
+
+    public static int Dividir(int n1, int n2)
+    {
+        if (n2 == 0)
+        {
+            throw new DivideByZeroException($"Não é possivel dividir por 0.");
+        }
+
+        return n1 / n2;
+    }
+
+    public static int Multiplicar(int n1, int n2)
+    {
+        return n1 * n2;
+    }
+
+    public static int Proporcao(int n1, int n2)
+    {
+        return n1 % n2;
+    }
+
+    /*int Potencia(int n1, int n2)
+    {
+        for (int i = 1; i < n2; i++)
+        {
+            
+        }
+        return 0;
+    }*/
 }
