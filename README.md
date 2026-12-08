@@ -2,19 +2,19 @@
 
 Calculadora simples de console feita em C# com .NET 11.
 
-O projeto separa a lógica matemática da execução principal: o método `Somar` recebe dois números inteiros e o tipo da operação, calcula o resultado e devolve o valor para o `Program.cs` exibir no terminal.
+A lógica fica separada em métodos estáticos na classe `Metodos`, dentro do namespace `Calculadora`. O `Program.cs` importa esses métodos com `using static`, executa um exemplo e mostra o resultado no terminal.
 
-## Operações suportadas
+## Métodos disponíveis
 
-| Operador | Operação |
+| Método | Operação |
 | --- | --- |
-| `+` | Adição |
-| `-` | Subtração |
-| `*` | Multiplicação |
-| `/` | Divisão inteira |
-| `%` | Resto da divisão |
+| `Adicao(n1, n2)` | Soma dois números inteiros |
+| `Subtrair(n1, n2)` | Subtrai o segundo número do primeiro |
+| `Multiplicar(n1, n2)` | Multiplica dois números inteiros |
+| `Dividir(n1, n2)` | Faz a divisão inteira |
+| `Proporcao(n1, n2)` | Retorna o resto da divisão inteira |
 
-Se o operador informado não for um dos acima, o método lança `ArgumentException`.
+`Dividir` lança `DivideByZeroException` quando o segundo número é zero.
 
 ## Como executar
 
@@ -26,38 +26,37 @@ dotnet run
 
 ## Exemplo atual
 
-O `Program.cs` usa valores fixos para demonstrar o cálculo:
-
-```text
-1 + 2 = 3
-```
-
-Saída no terminal:
+O `Program.cs` usa valores fixos e chama `Adicao(1, 2)`:
 
 ```text
  Resultado >>> 1+2=3
+```
+
+## Uso dos métodos
+
+```csharp
+using static Calculadora.Metodos;
+
+var soma = Adicao(10, 5);
+var subtracao = Subtrair(10, 5);
+var multiplicacao = Multiplicar(10, 5);
+var divisao = Dividir(10, 5);
+var resto = Proporcao(10, 5);
 ```
 
 ## Estrutura
 
 ```text
 calculadoraEmCSharp/
+├── .gitignore
 ├── Program.cs
+├── README.md
 ├── calculadoraEmCSharp.csproj
 └── matematica/
     └── metodos.cs
 ```
 
-- `Program.cs`: define os valores do exemplo, chama o método de cálculo e mostra o resultado.
-- `matematica/metodos.cs`: contém a classe `Metodo`, no namespace `Calculadora`, com a lógica das operações.
-- `calculadoraEmCSharp.csproj`: configuração do projeto .NET.
-
-## Uso do método
-
-```csharp
-using static Calculadora.Metodo;
-
-var resultado = Somar(10, "+", 5);
-```
-
-Troque `"+"` por `-`, `*`, `/` ou `%` para usar outra operação.
+- `Program.cs`: executa o exemplo atual e exibe o resultado.
+- `matematica/metodos.cs`: contém a classe `Metodos` com as operações matemáticas.
+- `calculadoraEmCSharp.csproj`: configuração do projeto .NET 11.
+- `.gitignore`: impede que arquivos gerados, como `bin/` e `obj/`, sejam versionados.
